@@ -86,7 +86,7 @@ export default function RootLayout({
             }),
           }}
         />
-        <I18nWrapper locale="zh">
+        <I18nWrapper>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

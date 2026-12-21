@@ -1,6 +1,20 @@
-import { I18nProvider } from "@/lib/i18n/context";
-import { ReactNode } from "react";
+"use client";
 
-export function I18nWrapper({ children, locale }: { children: ReactNode; locale: "zh" | "en" }) {
-  return <I18nProvider locale={locale}>{children}</I18nProvider>;
+import { I18nProvider } from "@/lib/i18n/context";
+import { usePathname } from "next/navigation";
+import { ReactNode } from "react";
+import zhMessages from "../../messages/zh.json";
+import enMessages from "../../messages/en.json";
+
+export function I18nWrapper({ children }: { children: ReactNode }) {
+  const pathname = usePathname() || "/";
+  const isEnglish = pathname === "/en" || pathname.startsWith("/en/");
+  const locale = isEnglish ? "en" : "zh";
+  const messages = isEnglish ? enMessages : zhMessages;
+
+  return (
+    <I18nProvider locale={locale} messages={messages}>
+      {children}
+    </I18nProvider>
+  );
 }
