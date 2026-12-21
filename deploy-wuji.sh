@@ -14,7 +14,7 @@ set -euo pipefail
 
 PROJECT_DIR="$HOME/桌面/Projects/wuji-tech-website"
 DOMAIN="wjkj-prys.com"
-BLOG_URL="https://$DOMAIN/blog"
+BLOG_URL="https://$DOMAIN/blog/"
 CF_TOKEN_FILE="$HOME/.config/.wrangler/config/env.toml"
 MAX_RETRIES=6
 RETRY_INTERVAL=20
@@ -98,9 +98,9 @@ verify() {
   log "=== 验证线上文章 ==="
   for i in $(seq 1 $MAX_RETRIES); do
     sleep $RETRY_INTERVAL
-    HTTP=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 10 --max-time 30 "$BLOG_URL" 2>/dev/null || echo "000")
+    HTTP=$(curl -sL -o /dev/null -w "%{http_code}" --connect-timeout 10 --max-time 30 "$BLOG_URL" 2>/dev/null || echo "000")
     if [ "$HTTP" = "200" ]; then
-      CNT=$(curl -s "$BLOG_URL" 2>/dev/null | grep -c "article-" || echo "0")
+      CNT=$(curl -sL "$BLOG_URL" 2>/dev/null | grep -c "article-" || echo "0")
       log "验证第 $i/$MAX_RETRIES: HTTP 200, 检测到 $CNT 篇文章 ✅"
       return 0
     fi
