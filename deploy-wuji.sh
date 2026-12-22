@@ -55,6 +55,9 @@ if [ -f "$CF_TOKEN_FILE" ]; then
   CF_ACCOUNT_ID=$(grep '^account_id' "$CF_TOKEN_FILE" | sed 's/.*= *"\(.*\)"/\1/')
 fi
 
+# 源码机无 IPv6 路由，强制 Node/undici 优先 IPv4，避免解析到 AAAA 后 wrangler fetch failed
+export NODE_OPTIONS="--dns-result-order=ipv4first ${NODE_OPTIONS:-}"
+
 # ── 构建 (除非 --deploy-only) ──
 build() {
   log "=== 构建 out/ ==="
