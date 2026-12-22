@@ -55,6 +55,9 @@ export default function Footer() {
 
         <div className="border-t border-gray-700 mt-8 pt-6 text-center text-xs">
           &copy; {new Date().getFullYear()} {t("Footer.copyright")}
+          <p className="mt-3 text-[11px] leading-relaxed text-gray-500 max-w-3xl mx-auto">
+            {t("Footer.disclaimer")}
+          </p>
         </div>
       </div>
     </footer>

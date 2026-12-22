@@ -89,6 +89,19 @@ export default function Contact() {
           <span className="text-gray-500">📍 Guangzhou</span>
         </div>
       </div>
+
+      <div className="p-6 rounded-2xl bg-gray-50 border border-gray-100 text-xs leading-relaxed text-gray-500">
+        <h2 className="text-sm font-semibold text-gray-600 mb-2">Disclaimer</h2>
+        <p>
+          The content and products on this website are provided solely for health monitoring, health
+          assessment, and wellness-management reference. They do not constitute medical diagnosis or
+          treatment advice and cannot replace in-person physician consultation, prescription, or
+          medication. Data and analysis results are for reference only; if you feel unwell or have
+          health concerns, please consult a qualified medical institution or licensed physician in
+          time. Products that have not obtained the corresponding medical device registration
+          certificate are not claimed to diagnose or treat any disease.
+        </p>
+      </div>
     </div>
   );
 }

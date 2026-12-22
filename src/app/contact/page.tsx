@@ -84,6 +84,13 @@ export default function Contact() {
           <span className="text-gray-500">📍 广州市</span>
         </div>
       </div>
+
+      <div className="p-6 rounded-2xl bg-gray-50 border border-gray-100 text-xs leading-relaxed text-gray-500">
+        <h2 className="text-sm font-semibold text-gray-600 mb-2">免责声明</h2>
+        <p>
+          本网站内容与产品仅用于健康监测、健康评估与健康管理参考，不构成医疗诊断或治疗建议，不能替代医师面诊、处方或药物治疗；相关数据与分析结果仅供参考，如有身体不适或健康问题，请及时咨询正规医疗机构或执业医师。未取得相应医疗器械注册证的产品，不宣称具备疾病诊断或治疗功效。
+        </p>
+      </div>
     </div>
   );
 }
