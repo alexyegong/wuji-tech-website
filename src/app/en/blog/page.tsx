@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function Blog() {
-  const posts = getAllPosts();
+  const posts = getAllPosts("en");
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-16">

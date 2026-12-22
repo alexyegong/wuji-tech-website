@@ -1,5 +1,10 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import terms from "@/lib/i18n/terminology.json";
+
+export const metadata: Metadata = {
+  title: "无疾科技 — 数字中医减熵系统",
+};
 
 export default function Home() {
   const getTerm = (key: string) => (terms as any)[key] || { en: key, cn: key };

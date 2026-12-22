@@ -6,7 +6,7 @@ import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return getAllPosts("en").map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({
@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = getPost(slug, "en");
   if (!post) return {};
   return { title: post.title, description: post.excerpt };
 }
@@ -26,16 +26,16 @@ export default async function BlogPost({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPost(slug);
+  const post = getPost(slug, "en");
   if (!post) notFound();
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-16">
       <Link
-        href="/blog"
+        href="/en/blog"
         className="text-sm text-gray-500 hover:text-[#0d5e4a] mb-8 inline-block"
       >
-        &larr; 返回博客
+        &larr; Back to Blog
       </Link>
 
       <article>
