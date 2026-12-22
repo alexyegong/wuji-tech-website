@@ -49,6 +49,12 @@ if [ -z "$CF_TOKEN" ]; then
   exit 1
 fi
 
+# 读取 account_id（缺失时 wrangler 无法定位账号，会报 10000）
+CF_ACCOUNT_ID=""
+if [ -f "$CF_TOKEN_FILE" ]; then
+  CF_ACCOUNT_ID=$(grep '^account_id' "$CF_TOKEN_FILE" | sed 's/.*= *"\(.*\)"/\1/')
+fi
+
 # ── 构建 (除非 --deploy-only) ──
 build() {
   log "=== 构建 out/ ==="
@@ -65,7 +71,7 @@ build() {
 # ── 部署 (wrangler 直连) ──
 deploy() {
   log "=== wrangler 部署到 Cloudflare Pages ==="
-  DEPLOY_OUT=$(CLOUDFLARE_API_TOKEN="$CF_TOKEN" timeout 300 npx wrangler pages deploy out --project-name=wuji-tech-website 2>&1)
+  DEPLOY_OUT=$(CLOUDFLARE_API_TOKEN="$CF_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT_ID" timeout 300 npx wrangler pages deploy out --project-name=wuji-tech-website --branch=main 2>&1)
   echo "$DEPLOY_OUT" | grep -E 'Success|Deploying|complete|https://|ERROR|error' | head -8
   PREVIEW_URL=$(echo "$DEPLOY_OUT" | grep -oE 'https://[a-z0-9]+\.wuji-tech-website\.pages\.dev' | head -1 || true)
   echo "$PREVIEW_URL" > /tmp/last-deploy-url.txt
