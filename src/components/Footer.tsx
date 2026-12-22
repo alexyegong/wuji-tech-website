@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useI18n } from "@/lib/i18n/context";
 
 export default function Footer() {
@@ -30,6 +31,12 @@ export default function Footer() {
               <p>{t("Footer.prod_2")}</p>
               <p>{t("Footer.prod_3")}</p>
               <p>{t("Footer.prod_4")}</p>
+              <Link
+                href="/rehab-manual/"
+                className="inline-flex items-center gap-1 text-[#c8a96e] hover:underline"
+              >
+                {t("Footer.manual")}
+              </Link>
             </div>
           </div>
 
